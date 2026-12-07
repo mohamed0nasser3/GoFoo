@@ -3,12 +3,14 @@
 
 #include <string>
 #include "Enums.h"
+using namespace std;
+
 
 class Pitch{
 private:
     int pitchId;
-    std::string name;
-    std::string area;
+    string name;
+    string area;
     PitchSize size;
     double pricePerHour;
 
@@ -17,8 +19,8 @@ public:
     Pitch(int pitchId, const std::string& name, const std::string& area, PitchSize size, double pricePerHour);
 
     int getPitchId() const;
-    std::string getName() const;
-    std::string getArea() const;
+    string getName() const;
+    string getArea() const;
     PitchSize getSize() const;
     double getPricePerHour() const;
     void setName(const std::string& name);
