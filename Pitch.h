@@ -16,15 +16,15 @@ private:
 
 public:
     Pitch();
-    Pitch(int pitchId, const std::string& name, const std::string& area, PitchSize size, double pricePerHour);
+    Pitch(int pitchId, const string& name, const string& area, PitchSize size, double pricePerHour);
 
     int getPitchId() const;
     string getName() const;
     string getArea() const;
     PitchSize getSize() const;
     double getPricePerHour() const;
-    void setName(const std::string& name);
-    void setArea(const std::string& area);
+    void setName(const string& name);
+    void setArea(const string& area);
     void setSize(PitchSize size);
     void setPricePerHour(double pricePerHour);
 
