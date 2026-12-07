@@ -10,7 +10,7 @@ Pitch::Pitch() {
     pricePerHour = 0.0;
 }
 
-Pitch::Pitch(int id, const :string& n, const string& a, PitchSize s, double price)
+Pitch::Pitch(int id, const string& n, const string& a, PitchSize s, double price)
     : pitchId(id), name(n), area(a), size(s), pricePerHour(price) {}
 
 int Pitch::getPitchId() const {
