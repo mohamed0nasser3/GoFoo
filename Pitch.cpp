@@ -10,18 +10,18 @@ Pitch::Pitch() {
     pricePerHour = 0.0;
 }
 
-Pitch::Pitch(int id, const std::string& n, const std::string& a, PitchSize s, double price)
+Pitch::Pitch(int id, const :string& n, const string& a, PitchSize s, double price)
     : pitchId(id), name(n), area(a), size(s), pricePerHour(price) {}
 
 int Pitch::getPitchId() const {
     return pitchId;
 }
 
-std::string Pitch::getName() const {
+string Pitch::getName() const {
     return name;
 }
 
-std::string Pitch::getArea() const {
+string Pitch::getArea() const {
     return area;
 }
 
@@ -50,10 +50,18 @@ void Pitch::setPricePerHour(double price) {
 }
 
 void Pitch::displayPitch() const {
-    std::cout << pitchId << " | "
-              << name << " | "
-              << area << " | "
-              << pitchSizeToString(size) << " | "
-              << std::fixed << std::setprecision(2) << pricePerHour << " EGP/hour"
-              << std::endl;
+    string sizeStr;
+    switch (size) {
+        case PitchSize::FIVE:   sizeStr = "5-a-side"; break;
+        case PitchSize::SEVEN:  sizeStr = "7-a-side"; break;
+        case PitchSize::ELEVEN: sizeStr = "11-a-side"; break;
+        default:                sizeStr = "Unknown"; break;
+    }
+
+    cout << pitchId << " | "
+         << name << " | "
+         << area << " | "
+         << sizeStr << " | "
+         << fixed << setprecision(2) << pricePerHour << " EGP/hour"
+         << endl;
 }
