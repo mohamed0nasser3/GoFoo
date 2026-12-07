@@ -3,6 +3,7 @@
 
 #include <string>
 #include "Enums.h"
+using namespace std;
 
 
 class TimeSlot{
@@ -20,8 +21,9 @@ public:
 
     bool isValid() const;
     bool operator==(const TimeSlot& other) const;
-    std::string toString() const;
+    string toString() const;
 };
 
 
 #endif
+\
