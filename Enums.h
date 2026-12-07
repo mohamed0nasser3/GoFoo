@@ -1,7 +1,7 @@
 #ifndef ENUMS_H
 #define ENUMS_H
 #include <string>
-#using namespace;
+using namespace std;
 
 enum class PitchSize {FIVE , SEVEN , ELEVEN};
 
