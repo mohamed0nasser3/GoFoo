@@ -7,14 +7,28 @@
 
 using namespace std;
 
-Booking::Booking()
-    : bookingId(0), team(nullptr), pitch(nullptr), timeSlot(),
-      status(BookingStatus::CONFIRMED), totalCost(0.0), costPerPlayer(0.0) {}
+int Booking::totalBookings = 0;
 
-Booking::Booking(int id, Team* team, Pitch* pitch, const TimeSlot& slot)
-    : bookingId(id), team(team), pitch(pitch), timeSlot(slot),
-      status(BookingStatus::CONFIRMED), totalCost(0.0), costPerPlayer(0.0) {
-    calculateCosts();
+// Default constructor
+Booking::Booking() {
+    bookingId = 0;
+    team = nullptr;
+    pitch = nullptr;
+    slot = TimeSlot();
+    status = BookingStatus::CONFIRMED;
+
+    totalBookings++;
+}
+
+// Parameterized constructor
+Booking::Booking(int bookingId, Team* team, Pitch* pitch, const TimeSlot& slot) {
+    this->bookingId = bookingId;
+    this->team = team;
+    this->pitch = pitch;
+    this->slot = slot;
+    status = BookingStatus::CONFIRMED;
+
+    totalBookings++;
 }
 
 int Booking::getBookingId() const {
@@ -29,78 +43,61 @@ Pitch* Booking::getPitch() const {
     return pitch;
 }
 
-TimeSlot Booking::getTimeSlot() const {
-    return timeSlot;
+TimeSlot Booking::getSlot() const {
+    return slot;
 }
 
 BookingStatus Booking::getStatus() const {
     return status;
 }
 
-double Booking::getTotalCost() const {
-    return totalCost;
+int Booking::getTotalBookings() {
+    return totalBookings;
 }
 
-double Booking::getCostPerPlayer() const {
-    return costPerPlayer;
-}
-
-void Booking::calculateCosts() {
-    if (pitch != nullptr && team != nullptr) {
-        totalCost = pitch->getPricePerHour();
-        int count = team->getMemberCount();
-        if (count > 0) {
-            costPerPlayer = totalCost / count;
-        } else {
-            costPerPlayer = 0.0;
-        }
-    } else {
-        totalCost = 0.0;
-        costPerPlayer = 0.0;
+double Booking::calculateTotalCost() const {
+    if (pitch == nullptr) {
+        return 0.0;
     }
+    return pitch->getPricePerHour();
 }
 
-bool Booking::cancelBooking() {
-    if (status == BookingStatus::CANCELLED) {
-        return false;
+double Booking::calculateCostPerPlayer() const {
+    double total = calculateTotalCost();
+    if (team == nullptr) {
+        return total;
     }
+    int count = team->getMemberCount();
+    if (count <= 0) {
+        return total;
+    }
+    return total / count;
+}
+
+void Booking::cancel() {
     status = BookingStatus::CANCELLED;
-    return true;
 }
 
-bool Booking::isConfirmed() const {
-    return status == BookingStatus::CONFIRMED;
-}
-
+// Compares bookings by pitch and time slot
 bool Booking::operator==(const Booking& other) const {
-    if (this->pitch == nullptr || other.pitch == nullptr) {
-        return false;
-    }
-    return (this->pitch->getPitchId() == other.pitch->getPitchId()) &&
-           (this->timeSlot == other.timeSlot);
+    return pitch == other.pitch && slot == other.slot;
 }
 
 bool Booking::operator>(const Booking& other) const {
-    return this->totalCost > other.totalCost;
+    return this->calculateCostPerPlayer() > other.calculateCostPerPlayer();
 }
 
 ostream& operator<<(ostream& os, const Booking& booking) {
-    os << "----------------------------------------\n";
-    os << "Booking ID   : " << booking.bookingId << "\n";
-    os << "Status       : " << (booking.status == BookingStatus::CONFIRMED ? "CONFIRMED" : "CANCELLED") << "\n";
+    double totalCost = booking.calculateTotalCost();
+    double costPerPlayer = booking.calculateCostPerPlayer();
 
-    if (booking.team != nullptr) {
-        os << "Team         : " << booking.team->getTeamName() << "\n";
-    }
-    if (booking.pitch != nullptr) {
-        os << "Pitch        : " << booking.pitch->getName() << " (" << booking.pitch->getArea() << ")\n";
-    }
-
-    os << "Time Slot    : " << booking.timeSlot.toString() << "\n";
-
-    os << fixed << setprecision(2);
-    os << "Total Cost   : " << booking.totalCost << " EGP\n";
-    os << "Cost/Player  : " << booking.costPerPlayer << " EGP\n";
-    os << "----------------------------------------\n";
+    os << "ID: " << booking.bookingId
+       << " | Team: " << (booking.team != nullptr ? booking.team->getTeamName() : "None")
+       << " | Pitch: " << (booking.pitch != nullptr ? booking.pitch->getName() : "None")
+       << " | Slot: " << booking.slot.toString()
+       << fixed << setprecision(2)
+       << " | Total Cost: " << totalCost
+       << " | Cost/Player: " << costPerPlayer
+       << " | Status: " << (booking.status == BookingStatus::CONFIRMED ? "CONFIRMED" : "CANCELLED");
     return os;
 }
