@@ -16,34 +16,29 @@ private:
     int bookingId;
     Team* team;
     Pitch* pitch;
-    TimeSlot timeSlot;
+    TimeSlot slot;
     BookingStatus status;
-    double totalCost;
-    double costPerPlayer;
+
+    static int totalBookings;
 
 public:
-
     Booking();
-    Booking(int id, Team* team, Pitch* pitch, const TimeSlot& slot);
+    Booking(int bookingId, Team* team, Pitch* pitch, const TimeSlot& slot);
 
-    // Getters
     int getBookingId() const;
     Team* getTeam() const;
     Pitch* getPitch() const;
-    TimeSlot getTimeSlot() const;
+    const TimeSlot getSlot() const;
     BookingStatus getStatus() const;
-    double getTotalCost() const;
-    double getCostPerPlayer() const;
+    static int getTotalBookings();
 
-    // Booking Logic
-    void calculateCosts();
-    bool cancelBooking();
-    bool isConfirmed() const;
+    double calculateTotalCost() const;
+    double calculateCostPerPlayer() const;
+    void cancel();
 
-    // Operators
     bool operator==(const Booking& other) const;
     bool operator>(const Booking& other) const;
     friend ostream& operator<<(ostream& os, const Booking& booking);
 };
 
-#endif
+#endif 
