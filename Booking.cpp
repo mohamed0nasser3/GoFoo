@@ -1,8 +1,6 @@
 #include "Booking.h"
 #include "Team.h"
 #include "Pitch.h"
-#include "Player.h"
-#include "Captain.h"
 #include <iomanip>
 
 using namespace std;
@@ -43,7 +41,8 @@ Pitch* Booking::getPitch() const {
     return pitch;
 }
 
-TimeSlot Booking::getSlot() const {
+
+const TimeSlot& Booking::getSlot() const {
     return slot;
 }
 
