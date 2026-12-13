@@ -50,18 +50,10 @@ void Pitch::setPricePerHour(double price) {
 }
 
 void Pitch::displayPitch() const {
-    string sizeStr;
-    switch (size) {
-        case PitchSize::FIVE:   sizeStr = "5-a-side"; break;
-        case PitchSize::SEVEN:  sizeStr = "7-a-side"; break;
-        case PitchSize::ELEVEN: sizeStr = "11-a-side"; break;
-        default:                sizeStr = "Unknown"; break;
-    }
-
     cout << pitchId << " | "
          << name << " | "
          << area << " | "
-         << sizeStr << " | "
+         << pitchSizeToString(size) << " | "
          << fixed << setprecision(2) << pricePerHour << " EGP/hour"
          << endl;
 }
