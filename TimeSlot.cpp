@@ -44,5 +44,5 @@ bool TimeSlot::operator==(const TimeSlot& other) const{
 }
 
 string TimeSlot::toString() const {
-    return weekdaytoString(day) + " " + to_string(hour) + ":00";
+    return weekdayToString(day) + " " + to_string(hour) + ":00";
 }
