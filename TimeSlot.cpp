@@ -20,12 +20,22 @@ void TimeSlot::setDay(Weekday d){day = d;}
 void TimeSlot::setHour(int h){hour = h;}
 
 
-bool TimeSlot::isValid() const{
-    if(hour >= 8 && hour <= 23){
-        return true;
-    }
-    else{
+bool TimeSlot::isValid() const {
+    if (hour < 8 || hour > 23) {
         return false;
+    }
+
+    switch (day) {
+        case Weekday::SATURDAY:
+        case Weekday::SUNDAY:
+        case Weekday::MONDAY:
+        case Weekday::TUESDAY:
+        case Weekday::WEDNESDAY:
+        case Weekday::THURSDAY:
+        case Weekday::FRIDAY:
+            return true;
+        default:
+            return false;
     }
 }
 
