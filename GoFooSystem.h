@@ -75,4 +75,7 @@ class GoFooSystem
 
         // Displays all users using polymorphism
         void displayAllUsers() const;
+
+        // Runs the main menu.
+        void run();
 }

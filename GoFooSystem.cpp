@@ -10,6 +10,49 @@
 #include "Booking.h"
 #include "TimeSlot.h"
 
+// Reads an integer and checks that it is within the required range.
+int readInt(const string& message, int minValue, int maxValue)
+{
+    int value;
+    string line;
+
+    while (true) {
+        cout << message;
+        getline(cin, line);
+
+        stringstream input(line);
+
+        if (input >> value && !(input >> ws).eof()) {
+            cout << "Please enter a valid number.\n";
+            continue;
+        }
+
+        if (input.fail() || value < minValue || value > maxValue) {
+            cout << "Invalid choice. Try again.\n";
+            continue;
+        }
+
+        return value;
+    }
+}
+
+// Reads text that may contain spaces.
+string readText(const string& message)
+{
+    string value;
+
+    while (true) {
+        cout << message;
+        getline(cin, value);
+
+        if (!value.empty()) {
+            return value;
+        }
+
+        cout << "This field cannot be empty.\n";
+    }
+}
+
 // Displays information about a user (Player or Captain)
 void displayUser(const User* user) {
     if (user != nullptr) {
@@ -141,16 +184,13 @@ Player* GoFooSystem::registerPlayer(const string& name, const string& area, Play
 
     players[playerCount++] = newPlayer; 
 
-    playerCount++;
-    nextPlayerId++;
-
     cout << "Player registered successfully.\n";
     cout << "Player ID: " << newPlayer->getUserId() << "\n";
 
     return newPlayer;
 }
 
-bool createTeam(int captainId, const string& teamName, int maxSize)
+bool GoFooSystem::createTeam(int captainId, const string& teamName, int maxSize)
 {
     if (teamCount >= 100) {
         cout << "Team storage is full.\n";
@@ -183,7 +223,7 @@ bool createTeam(int captainId, const string& teamName, int maxSize)
         return false;
     }
 
-    Team* newTeam = new Team(nextTeamId++, teamName, captain, maxSize)
+    Team* newTeam = new Team(nextTeamId++, teamName, captain, maxSize);
 
     if (!captain->hasTeam()) 
     {
@@ -238,7 +278,7 @@ bool GoFooSystem::joinTeam(int playerId, int teamId) {
     return false;
 }
 
-bool leaveTeam(int playerId)
+bool GoFooSystem::leaveTeam(int playerId)
 {
     Player* player = findPlayer(playerId);
 
@@ -446,4 +486,161 @@ void GoFooSystem::displayAllUsers() const {
         displayUser(user);
         cout << "-------------------------\n";
     }
+}
+
+// Runs the main menu of the GoFoo system.
+void GoFooSystem::run()
+{
+    int choice;
+
+    do {
+        cout << "\n========== GoFoo System ==========\n";
+        cout << "1. Register Player\n";
+        cout << "2. Create a Team\n";
+        cout << "3. Join a Team\n";
+        cout << "4. Leave a Team\n";
+        cout << "5. Book a Football Hour\n";
+        cout << "6. Cancel a Booking\n";
+        cout << "7. View Pitches\n";
+        cout << "8. View All Teams\n";
+        cout << "9. View Bookings\n";
+        cout << "10. View All Players\n";
+        cout << "11. Exit\n";
+        cout << "==================================\n";
+
+        choice = readInt("Enter your choice: ", 1, 11);
+
+        switch (choice) {
+
+        case 1: {
+            string name = readText("Enter player name: ");
+            string area = readText("Enter player area: ");
+
+            cout << "\nChoose Player Position:\n";
+            cout << "1. Goalkeeper\n";
+            cout << "2. Defender\n";
+            cout << "3. Midfielder\n";
+            cout << "4. Forward\n";
+
+            int positionChoice = readInt("Enter position: ", 1, 4);
+
+            PlayerPosition position;
+
+            switch (positionChoice) {
+                case 1:
+                    position = PlayerPosition::GOALKEEPER;
+                    break;
+                case 2:
+                    position = PlayerPosition::DEFENDER;
+                    break;
+                case 3:
+                    position = PlayerPosition::MIDFIELDER;
+                    break;
+                default:
+                    position = PlayerPosition::FORWARD;
+                    break;
+            }
+
+            cout << "\n1. Player\n";
+            cout << "2. Captain\n";
+
+            int typeChoice = readInt("Choose user type: ", 1, 2);
+
+            registerPlayer(name, area, position, typeChoice == 2);
+            break;
+        }
+
+        case 2: {
+            int captainId = readInt("Enter Captain ID: ", 1, 1000000);
+            string teamName = readText("Enter team name: ");
+            int maxSize = readInt("Enter maximum team size (5-11): ", 5, 11);
+
+            createTeam(captainId, teamName, maxSize);
+            break;
+        }
+
+        case 3: {
+            int playerId = readInt("Enter Player ID: ", 1, 1000000);
+            int teamId = readInt("Enter Team ID: ", 1, 1000000);
+
+            joinTeam(playerId, teamId);
+            break;
+        }
+
+        case 4: {
+            int playerId = readInt("Enter Player ID: ", 1, 1000000);
+
+            leaveTeam(playerId);
+            break;
+        }
+
+        case 5: {
+            int captainId = readInt("Enter Captain ID: ", 1, 1000000);
+
+            cout << "\nAvailable Pitches:\n";
+            viewPitches();
+
+            int pitchId = readInt("Enter Pitch ID: ", 1, 1000000);
+
+            cout << "\nChoose Weekday:\n";
+            cout << "1. Saturday\n";
+            cout << "2. Sunday\n";
+            cout << "3. Monday\n";
+            cout << "4. Tuesday\n";
+            cout << "5. Wednesday\n";
+            cout << "6. Thursday\n";
+            cout << "7. Friday\n";
+
+            int dayChoice = readInt("Enter day: ", 1, 7);
+
+            Weekday day;
+
+            switch (dayChoice) {
+                case 1: day = Weekday::SATURDAY; break;
+                case 2: day = Weekday::SUNDAY; break;
+                case 3: day = Weekday::MONDAY; break;
+                case 4: day = Weekday::TUESDAY; break;
+                case 5: day = Weekday::WEDNESDAY; break;
+                case 6: day = Weekday::THURSDAY; break;
+                default: day = Weekday::FRIDAY; break;
+            }
+
+            int hour = readInt("Enter hour (8-23): ", 8, 23);
+
+            TimeSlot slot(day, hour);
+
+            bookHour(captainId, pitchId, slot);
+            break;
+        }
+
+        case 6: {
+            int captainId = readInt("Enter Captain ID: ", 1, 1000000);
+            int bookingId = readInt("Enter Booking ID: ", 1, 1000000);
+
+            cancelBooking(captainId, bookingId);
+            break;
+        }
+
+        case 7:
+            viewPitches();
+            break;
+
+        case 8:
+            viewAllTeams();
+            break;
+
+        case 9:
+            viewBookings();
+            break;
+
+        case 10:
+            displayAllUsers();
+            break;
+
+        case 11:
+            cout << "\nThank you for using GoFoo System!\n";
+            break;
+        }
+
+    } while (choice != 11);
 }

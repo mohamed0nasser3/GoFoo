@@ -1,8 +1,10 @@
-#include <iostream>
-using namespace std;
+#include "GoFooSystem.h"
 
 int main()
 {
-    cout << "Hello Squad Project";
-    return 0; 
+    GoFooSystem system;
+
+    system.run();
+
+    return 0;
 }
