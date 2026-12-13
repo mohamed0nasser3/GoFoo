@@ -6,7 +6,7 @@ using namespace std;
 enum class PitchSize {FIVE , SEVEN , ELEVEN};
 
 inline string pitchSizeToString(PitchSize sizes) {
-    switch (size) {
+    switch (sizes) {
         case PitchSize::FIVE:   return "5-a-side";
         case PitchSize::SEVEN:  return "7-a-side";
         case PitchSize::ELEVEN: return "11-a-side";
@@ -44,7 +44,7 @@ inline PlayerPosition stringToPlayerPosition(const string& pos) {
 enum class Weekday{SATURDAY , SUNDAY , MONDAY , TUESDAY , WEDNESDAY , THURSDAY , FRIDAY};
 
 inline string weekdayToString(Weekday days) {
-    switch (day) {
+    switch (days) {
         case Weekday::SATURDAY:  return "Saturday";
         case Weekday::SUNDAY:    return "Sunday";
         case Weekday::MONDAY:    return "Monday";
