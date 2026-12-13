@@ -44,16 +44,5 @@ bool TimeSlot::operator==(const TimeSlot& other) const{
 }
 
 string TimeSlot::toString() const {
-    string dayStr;
-    switch (day) {
-        case Weekday::SATURDAY:  dayStr = "Saturday"; break;
-        case Weekday::SUNDAY:    dayStr = "Sunday"; break;
-        case Weekday::MONDAY:    dayStr = "Monday"; break;
-        case Weekday::TUESDAY:   dayStr = "Tuesday"; break;
-        case Weekday::WEDNESDAY: dayStr = "Wednesday"; break;
-        case Weekday::THURSDAY:  dayStr = "Thursday"; break;
-        case Weekday::FRIDAY:    dayStr = "Friday"; break;
-        default:                 dayStr = "Unknown"; break;
-    }
-    return dayStr + " " + to_string(hour) + ":00";
+    return weekdaytoString(day) + " " + to_string(hour) + ":00";
 }
