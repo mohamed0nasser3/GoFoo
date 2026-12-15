@@ -26,15 +26,16 @@ Team::Team(const Team& other)
 
 Team& Team::operator=(const Team& other) {
     if (this == &other) return *this;
+    Player** newMembers = new Player*[other.memberCapacity];
+    for (int i = 0; i < other.memberCount; i++) newMembers[i] = other.members[i];
     delete[] members;
+    members = newMembers;
     teamId = other.teamId;
     teamName = other.teamName;
     captain = other.captain;
     maxSize = other.maxSize;
     memberCount = other.memberCount;
     memberCapacity = other.memberCapacity;
-    members = new Player*[memberCapacity];
-    for (int i = 0; i < memberCount; i++) members[i] = other.members[i];
     return *this;
 }
 
@@ -58,7 +59,7 @@ bool Team::addMember(Player* p) {
 
 bool Team::removeMember(Player* p) {
     if (p == nullptr || !isMember(p)) return false;
-    if (p == static_cast<Player*>(captain)) return false;
+    if (p == captain) return false;
     int index = 0;
     while (members[index] != p) index++;
     for (int i = index; i < memberCount - 1; i++) members[i] = members[i + 1];
