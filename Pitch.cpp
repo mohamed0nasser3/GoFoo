@@ -1,7 +1,3 @@
-#include "Pitch.h"
-#include <iostream>
-#include <iomanip>
-
 /* 
  * ====================================================================
  *  CS211 / SCS213 - C++ OOP Term Project - Version 2: GoFoo
@@ -13,6 +9,11 @@
  *    5. [Mohamed Ahmed Abdel Maqsoud] -> [78250206]
  * ====================================================================
 */
+
+#include "Pitch.h"
+#include <iostream>
+#include <iomanip>
+
 
 Pitch::Pitch() {
     pitchId = 0;
