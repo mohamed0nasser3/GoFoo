@@ -1,3 +1,14 @@
+/*
+ * ====================================================================
+ *  CS211 / SCS213 - C++ OOP Term Project - Version 2: GoFoo
+ *  Team Members (Full Name - ID):
+ *    1. [Mohamed Nasser Mahmoud ] ->     [78250244]
+ *    2. [Omar Abdel Hakim Mustafa] ->    [78250162]
+ *    3. [Eyad Sodod Nabil]    ->         [78250011]
+ *    4. [Mohammed Ibrahim Mohammed] ->   [78250205]
+ *    5. [Mohamed Ahmed Abdel Maqsoud] -> [78250206]
+ * ====================================================================
+*/
 #include "Team.h"
 #include "Player.h"
 #include "Captain.h"
@@ -50,30 +61,52 @@ void Team::grow() {
     memberCapacity = newCapacity;
 }
 
-bool Team::addMember(Player* p) {
-    if (p == nullptr || isFull() || isMember(p)) return false;
-    if (memberCount == memberCapacity) grow();
+bool Team::addMember(Player* p)
+{
+    if (p == nullptr || isFull() || isMember(p) || p->hasTeam())
+        return false;
+
+    if (memberCount == memberCapacity)
+        grow();
+
     members[memberCount++] = p;
+    p->joinTeam(this);
+
     return true;
 }
 
-bool Team::removeMember(Player* p) {
-    if (p == nullptr || !isMember(p)) return false;
-    if (p == captain) return false;
+bool Team::removeMember(Player* p)
+{
+    if (p == nullptr || !isMember(p))
+        return false;
+
+    if (p == captain)
+        return false;
+
     int index = 0;
-    while (members[index] != p) index++;
-    for (int i = index; i < memberCount - 1; i++) members[i] = members[i + 1];
+
+    while (members[index] != p)
+        index++;
+
+    for (int i = index; i < memberCount - 1; i++)
+        members[i] = members[i + 1];
+
     memberCount--;
+
+    p->leaveTeam();
+
     return true;
 }
 
-Team& Team::operator+=(Player* p) {
-    if (addMember(p)) p->joinTeam(this);
+Team& Team::operator+=(Player* p)
+{
+    addMember(p);
     return *this;
 }
 
-Team& Team::operator-=(Player* p) {
-    if (removeMember(p)) p->leaveTeam();
+Team& Team::operator-=(Player* p)
+{
+    removeMember(p);
     return *this;
 }
 
