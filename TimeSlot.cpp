@@ -1,5 +1,3 @@
-#include "TimeSlot.h"
-
 /* 
  * ====================================================================
  *  CS211 / SCS213 - C++ OOP Term Project - Version 2: GoFoo
@@ -11,6 +9,9 @@
  *    5. [Mohamed Ahmed Abdel Maqsoud] -> [78250206]
  * ====================================================================
 */
+
+#include "TimeSlot.h"
+
 
 TimeSlot::TimeSlot(){
     day = Weekday::SATURDAY;
