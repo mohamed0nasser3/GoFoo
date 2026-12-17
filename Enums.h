@@ -1,8 +1,3 @@
-#ifndef ENUMS_H
-#define ENUMS_H
-#include <string>
-using namespace std;
-
 /* 
  * ====================================================================
  *  CS211 / SCS213 - C++ OOP Term Project - Version 2: GoFoo
@@ -14,6 +9,12 @@ using namespace std;
  *    5. [Mohamed Ahmed Abdel Maqsoud] -> [78250206]
  * ====================================================================
 */
+
+#ifndef ENUMS_H
+#define ENUMS_H
+#include <string>
+using namespace std;
+
 
 enum class PitchSize {FIVE , SEVEN , ELEVEN};
 
