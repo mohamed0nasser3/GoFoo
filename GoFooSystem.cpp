@@ -1,6 +1,19 @@
+/* 
+ * ====================================================================
+ *  CS211 / SCS213 - C++ OOP Term Project - Version 2: GoFoo
+ *  Team Members (Full Name - ID):
+ *    1. [Mohamed Nasser Mahmoud ] ->     [78250244]
+ *    2. [Omar Abdel Hakim Mustafa] ->    [78250162]
+ *    3. [Eyad Sodod Nabil]    ->         [78250011]
+ *    4. [Mohammed Ibrahim Mohammed] ->   [78250205]
+ *    5. [Mohamed Ahmed Abdel Maqsoud] -> [78250206]
+ * ====================================================================
+*/
+
 #include "GoFooSystem.h"
 
 #include <iostream>
+#include <sstream>
 
 #include "User.h"
 #include "Player.h"
@@ -13,22 +26,33 @@
 // Reads an integer and checks that it is within the required range.
 int readInt(const string& message, int minValue, int maxValue)
 {
-    int value;
     string line;
+    int value;
 
     while (true) {
         cout << message;
-        getline(cin, line);
+
+        if (!getline(cin, line)) {
+            return minValue;
+        }
 
         stringstream input(line);
 
-        if (input >> value && !(input >> ws).eof()) {
-            cout << "Please enter a valid number.\n";
+        if (!(input >> value)) {
+            cout << "Please enter a valid integer.\n";
             continue;
         }
 
-        if (input.fail() || value < minValue || value > maxValue) {
-            cout << "Invalid choice. Try again.\n";
+        input >> ws;
+
+        if (!input.eof()) {
+            cout << "Please enter only an integer.\n";
+            continue;
+        }
+
+        if (value < minValue || value > maxValue) {
+            cout << "Number must be between " << minValue
+                 << " and " << maxValue << ".\n";
             continue;
         }
 
@@ -205,7 +229,7 @@ bool GoFooSystem::createTeam(int captainId, const string& teamName, int maxSize)
         return false;
     }
 
-    Captain* captain = dynamic_cast<Captain*>(player, maxSize);
+    Captain* captain = dynamic_cast<Captain*>(player);
 
     if (captain == nullptr) 
     {
@@ -225,15 +249,9 @@ bool GoFooSystem::createTeam(int captainId, const string& teamName, int maxSize)
 
     Team* newTeam = new Team(nextTeamId++, teamName, captain, maxSize);
 
-    if (!captain->hasTeam()) 
-    {
-        captain->joinTeam(newTeam);
-    }
-
     teams[teamCount] = newTeam;
 
     teamCount++;
-    nextTeamId++;
 
     cout << "Team created successfully.\n";
     cout << "Team ID: " << newTeam->getTeamId() << "\n";
@@ -428,6 +446,14 @@ bool GoFooSystem::cancelBooking(int captainId, int bookingId) {
     }
 
     booking->cancel();
+
+    for (int i = 0; i < team->getMemberCount(); i++)
+    {
+        Player* member = team->getMember(i);
+
+        if (member != nullptr)
+            member->removeMatch();
+    }
 
     cout << "Booking cancelled successfully.\n";
 

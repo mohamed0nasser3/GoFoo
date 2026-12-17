@@ -1,11 +1,23 @@
+/* 
+ * ====================================================================
+ *  CS211 / SCS213 - C++ OOP Term Project - Version 2: GoFoo
+ *  Team Members (Full Name - ID):
+ *    1. [Mohamed Nasser Mahmoud ] ->     [78250244]
+ *    2. [Omar Abdel Hakim Mustafa] ->    [78250162]
+ *    3. [Eyad Sodod Nabil]    ->         [78250011]
+ *    4. [Mohammed Ibrahim Mohammed] ->   [78250205]
+ *    5. [Mohamed Ahmed Abdel Maqsoud] -> [78250206]
+ * ====================================================================
+*/
+
 #include "Player.h"
 #include "Team.h"
 
 
-Player::Player() : User(), position(PlayerPosition::GOALKEEPER), team(nullptr), matchesBooked(0) {}
+Player::Player() : User(), position(PlayerPosition::GOALKEEPER), currentTeam(nullptr), matchesBooked(0) {}
 
 Player::Player(int id, const string& name, const string& area, PlayerPosition position)
-    : User(id, name, area), position(position), team(nullptr), matchesBooked(0) {}
+    : User(id, name, area), position(position), currentTeam(nullptr), matchesBooked(0) {}
 
 void Player::displayInfo() const 
 {
@@ -40,7 +52,7 @@ void Player::displayInfo() const
 
         // Display the team name if the player belongs to a team
         if (hasTeam()) {
-            std::cout << "Team: " << currentTeam->getTeamName() << '\n'; //getTeamName() اسمها قابل للتغير 
+            std::cout << "Team: " << currentTeam->getTeamName() << '\n'; 
         }
         else {
             std::cout << "Team: No team\n";
@@ -109,4 +121,10 @@ int Player::getMatchesBooked() const
 void Player::setPosition(PlayerPosition position)
 {
      this->position = position;
+}
+
+void Player::removeMatch()
+{
+    if (matchesBooked > 0)
+        matchesBooked--;
 }
