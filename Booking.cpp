@@ -1,4 +1,4 @@
-/* 
+* 
  * ====================================================================
  *  CS211 / SCS213 - C++ OOP Term Project - Version 2: GoFoo
  *  Team Members (Full Name - ID):
@@ -12,102 +12,131 @@
 #include "Booking.h"
 #include "Team.h"
 #include "Pitch.h"
-#include <iomanip>
 
-using namespace std;
+#include <iomanip>
 
 int Booking::totalBookings = 0;
 
 // Default constructor
-Booking::Booking() {
-    bookingId = 0;
-    team = nullptr;
-    pitch = nullptr;
-    slot = TimeSlot();
-    status = BookingStatus::CONFIRMED;
-
+Booking::Booking()
+    : bookingId(0),
+      team(nullptr),
+      pitch(nullptr),
+      slot(),
+      status(BookingStatus::CONFIRMED)
+{
     totalBookings++;
 }
 
 // Parameterized constructor
-Booking::Booking(int bookingId, Team* team, Pitch* pitch, const TimeSlot& slot) {
-    this->bookingId = bookingId;
-    this->team = team;
-    this->pitch = pitch;
-    this->slot = slot;
-    status = BookingStatus::CONFIRMED;
-
+Booking::Booking(int bookingId, Team* team, Pitch* pitch, const TimeSlot& slot)
+    : bookingId(bookingId),
+      team(team),
+      pitch(pitch),
+      slot(slot),
+      status(BookingStatus::CONFIRMED)
+{
     totalBookings++;
 }
 
+// Returns the booking ID.
 int Booking::getBookingId() const {
     return bookingId;
 }
 
+// Returns the team associated with this booking.
 Team* Booking::getTeam() const {
     return team;
 }
 
+// Returns the pitch associated with this booking.
 Pitch* Booking::getPitch() const {
     return pitch;
 }
 
-
+// Returns the booking time slot.
 const TimeSlot& Booking::getSlot() const {
     return slot;
 }
 
+// Returns the booking status.
 BookingStatus Booking::getStatus() const {
     return status;
 }
 
+// Returns the total number of created bookings.
 int Booking::getTotalBookings() {
     return totalBookings;
 }
 
+// Calculates the total cost for one booked hour.
 double Booking::calculateTotalCost() const {
+
     if (pitch == nullptr) {
         return 0.0;
     }
+
     return pitch->getPricePerHour();
 }
 
+// Calculates the cost for each team member.
 double Booking::calculateCostPerPlayer() const {
-    double total = calculateTotalCost();
+
     if (team == nullptr) {
-        return total;
+        return 0.0;
     }
+
     int count = team->getMemberCount();
+
     if (count <= 0) {
-        return total;
+        return 0.0;
     }
-    return total / count;
+
+    return calculateTotalCost() / count;
 }
 
+// Cancels the booking.
 void Booking::cancel() {
     status = BookingStatus::CANCELLED;
 }
 
-// Compares bookings by pitch and time slot
+// Checks whether two bookings use the same pitch and time slot.
 bool Booking::operator==(const Booking& other) const {
+
     return pitch == other.pitch && slot == other.slot;
 }
 
+// Compares bookings by cost per player.
 bool Booking::operator>(const Booking& other) const {
-    return this->calculateCostPerPlayer() > other.calculateCostPerPlayer();
+
+    return calculateCostPerPlayer() >
+           other.calculateCostPerPlayer();
 }
 
+// Displays booking information.
 ostream& operator<<(ostream& os, const Booking& booking) {
-    double totalCost = booking.calculateTotalCost();
-    double costPerPlayer = booking.calculateCostPerPlayer();
 
     os << "ID: " << booking.bookingId
-       << " | Team: " << (booking.team != nullptr ? booking.team->getTeamName() : "None")
-       << " | Pitch: " << (booking.pitch != nullptr ? booking.pitch->getName() : "None")
+       << " | Team: "
+       << (booking.team != nullptr ?
+           booking.team->getTeamName() : "None")
+
+       << " | Pitch: "
+       << (booking.pitch != nullptr ?
+           booking.pitch->getName() : "None")
+
        << " | Slot: " << booking.slot.toString()
+
        << fixed << setprecision(2)
-       << " | Total Cost: " << totalCost
-       << " | Cost/Player: " << costPerPlayer
-       << " | Status: " << (booking.status == BookingStatus::CONFIRMED ? "CONFIRMED" : "CANCELLED");
+
+       << " | Total Cost: "
+       << booking.calculateTotalCost()
+
+       << " | Cost/Player: "
+       << booking.calculateCostPerPlayer()
+
+       << " | Status: "
+       << bookingStatusToString(booking.status);
+
     return os;
 }
