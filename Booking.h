@@ -13,7 +13,6 @@
 #define BOOKING_H
 
 #include <iostream>
-#include <string>
 #include "Enums.h"
 #include "TimeSlot.h"
 
@@ -41,15 +40,18 @@ public:
     Pitch* getPitch() const;
     const TimeSlot& getSlot() const;
     BookingStatus getStatus() const;
+
     static int getTotalBookings();
 
     double calculateTotalCost() const;
     double calculateCostPerPlayer() const;
+
     void cancel();
 
     bool operator==(const Booking& other) const;
     bool operator>(const Booking& other) const;
+
     friend ostream& operator<<(ostream& os, const Booking& booking);
 };
 
-#endif 
+#endif
