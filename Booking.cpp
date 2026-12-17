@@ -1,4 +1,4 @@
-* 
+/* 
  * ====================================================================
  *  CS211 / SCS213 - C++ OOP Term Project - Version 2: GoFoo
  *  Team Members (Full Name - ID):
