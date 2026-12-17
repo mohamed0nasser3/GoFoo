@@ -28,7 +28,7 @@ public:
     int getBookingId() const;
     Team* getTeam() const;
     Pitch* getPitch() const;
-    const TimeSlot getSlot() const;
+    const TimeSlot& getSlot() const;
     BookingStatus getStatus() const;
     static int getTotalBookings();
 
