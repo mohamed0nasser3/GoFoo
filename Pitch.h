@@ -1,10 +1,3 @@
-#ifndef PITCH_H
-#define PITCH_H
-
-#include <string>
-#include "Enums.h"
-using namespace std;
-
 /* 
  * ====================================================================
  *  CS211 / SCS213 - C++ OOP Term Project - Version 2: GoFoo
@@ -16,6 +9,14 @@ using namespace std;
  *    5. [Mohamed Ahmed Abdel Maqsoud] -> [78250206]
  * ====================================================================
 */
+
+#ifndef PITCH_H
+#define PITCH_H
+
+#include <string>
+#include "Enums.h"
+using namespace std;
+
 
 class Pitch{
 private:
