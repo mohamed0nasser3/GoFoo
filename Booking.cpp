@@ -12,6 +12,7 @@
 
 #include "Booking.h"
 #include "Team.h"
+#include "Pitch.h"
 #include "Captain.h"
 #include <iomanip>
 
